@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RDMA Cluster Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">RDMA Congestion Control Lab</p>
+          <h1 id="cluster-title">RDMA Cluster Monitor</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="badge" id="source-badge">sample</span>
+          <span class="badge" id="refresh-badge">2s refresh</span>
+          <span class="timestamp" id="updated-at">Waiting for data...</span>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-route="overview">Overview</button>
+        <button class="tab" data-route="nodes">Nodes</button>
+        <button class="tab" data-route="links">Links</button>
+      </nav>
+
+      <main id="view"></main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

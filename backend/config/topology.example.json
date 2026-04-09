@@ -1,0 +1,217 @@
+{
+  "cluster_name": "rdma-lab",
+  "refresh_seconds": 2,
+  "nodes": [
+    {
+      "id": "node1",
+      "name": "rdma-node-1",
+      "host": "10.112.80.118",
+      "prometheus_matchers": {
+        "node": {
+          "instance": "10.0.0.11:9100"
+        },
+        "gpu": {
+          "Hostname": "rdma-node-1"
+        },
+        "rdma": {
+          "node": "node1"
+        }
+      },
+      "gpus": [
+        {
+          "id": "0",
+          "name": "GPU 0"
+        },
+        {
+          "id": "1",
+          "name": "GPU 1"
+        }
+      ],
+      "rdma_ports": [
+        {
+          "id": "mlx5_0:1",
+          "device": "mlx5_0",
+          "port": 1,
+          "netdev": "ens5f0np0",
+          "peer_link_id": "link-node1-node2-p1"
+        },
+        {
+          "id": "mlx5_1:1",
+          "device": "mlx5_1",
+          "port": 1,
+          "netdev": "ens5f1np1",
+          "peer_link_id": "link-node1-node3-p1"
+        }
+      ]
+    },
+    {
+      "id": "node2",
+      "name": "rdma-node-2",
+      "host": "10.112.207.186",
+      "prometheus_matchers": {
+        "node": {
+          "instance": "10.112.207.186:9100"
+        },
+        "gpu": {
+          "Hostname": "3df7f342b3ff"
+        },
+        "rdma": {
+          "node": "node2"
+        }
+      },
+      "gpus": [
+        {
+          "id": "0",
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        {
+          "id": "1",
+          "name": "NVIDIA GeForce RTX 4090"
+        }
+      ],
+      "rdma_ports": [
+        {
+          "id": "mlx5_0:1",
+          "device": "mlx5_0",
+          "port": 1,
+          "netdev": "ens5f0np0",
+          "peer_link_id": "link-node1-node2-p1"
+        }
+      ]
+    },
+    {
+      "id": "node3",
+      "name": "rdma-node-3",
+      "host": "10.0.0.13",
+      "prometheus_matchers": {
+        "node": {
+          "instance": "10.0.0.13:9100"
+        },
+        "gpu": {
+          "Hostname": "rdma-node-3"
+        },
+        "rdma": {
+          "node": "node3"
+        }
+      },
+      "gpus": [
+        {
+          "id": "0",
+          "name": "GPU 0"
+        },
+        {
+          "id": "1",
+          "name": "GPU 1"
+        }
+      ],
+      "rdma_ports": [
+        {
+          "id": "mlx5_0:1",
+          "device": "mlx5_0",
+          "port": 1,
+          "netdev": "ens5f0np0",
+          "peer_link_id": "link-node1-node3-p1"
+        },
+        {
+          "id": "mlx5_1:1",
+          "device": "mlx5_1",
+          "port": 1,
+          "netdev": "ens5f1np1",
+          "peer_link_id": "link-node3-node4-p1"
+        }
+      ]
+    },
+    {
+      "id": "node4",
+      "name": "rdma-node-4",
+      "host": "10.0.0.14",
+      "prometheus_matchers": {
+        "node": {
+          "instance": "10.0.0.14:9100"
+        },
+        "gpu": {
+          "Hostname": "rdma-node-4"
+        },
+        "rdma": {
+          "node": "node4"
+        }
+      },
+      "gpus": [
+        {
+          "id": "0",
+          "name": "GPU 0"
+        },
+        {
+          "id": "1",
+          "name": "GPU 1"
+        }
+      ],
+      "rdma_ports": [
+        {
+          "id": "mlx5_0:1",
+          "device": "mlx5_0",
+          "port": 1,
+          "netdev": "ens5f0np0",
+          "peer_link_id": "link-node2-node4-p1"
+        },
+        {
+          "id": "mlx5_1:1",
+          "device": "mlx5_1",
+          "port": 1,
+          "netdev": "ens5f1np1",
+          "peer_link_id": "link-node3-node4-p1"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "link-node1-node2-p1",
+      "name": "Node1 <-> Node2 P1",
+      "a": {
+        "node_id": "node1",
+        "port_id": "mlx5_0:1"
+      },
+      "b": {
+        "node_id": "node2",
+        "port_id": "mlx5_0:1"
+      }
+    },
+    {
+      "id": "link-node1-node3-p1",
+      "name": "Node1 <-> Node3 P1",
+      "a": {
+        "node_id": "node1",
+        "port_id": "mlx5_1:1"
+      },
+      "b": {
+        "node_id": "node3",
+        "port_id": "mlx5_0:1"
+      }
+    },
+    {
+      "id": "link-node2-node4-p1",
+      "name": "Node2 <-> Node4 P1",
+      "a": {
+        "node_id": "node2",
+        "port_id": "mlx5_1:1"
+      },
+      "b": {
+        "node_id": "node4",
+        "port_id": "mlx5_0:1"
+      }
+    },
+    {
+      "id": "link-node3-node4-p1",
+      "name": "Node3 <-> Node4 P1",
+      "a": {
+        "node_id": "node3",
+        "port_id": "mlx5_1:1"
+      },
+      "b": {
+        "node_id": "node4",
+        "port_id": "mlx5_1:1"
+      }
+    }
+  ]
+}

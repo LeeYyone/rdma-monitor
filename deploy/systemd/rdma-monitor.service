@@ -1,0 +1,16 @@
+[Unit]
+Description=RDMA Monitor Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dell
+WorkingDirectory=/home/dell/rdma-monitor/backend
+EnvironmentFile=-/etc/rdma-monitor/rdma-monitor.env
+ExecStart=/bin/bash -lc 'exec python3 -m uvicorn app.main:app --host "${UVICORN_HOST:-0.0.0.0}" --port "${UVICORN_PORT:-8008}"'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
